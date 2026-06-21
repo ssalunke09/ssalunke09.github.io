@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGC PORTFOLIO — YOUR NAME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3ece4;        /* warm beige */
+    --bg-2:#ece2d6;
+    --cream:#faf6f0;
+    --ink:#3a342d;       /* soft espresso */
+    --muted:#8a8076;
+    --accent:#b89b82;    /* taupe */
+    --line:#ddd2c4;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Jost', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--accent);font-weight:400;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:.01em}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,236,228,.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--serif);font-size:22px;letter-spacing:.18em;text-transform:uppercase}
+  .nav-links{display:flex;gap:34px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+  .nav-links a{color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{border:1px solid var(--ink);padding:9px 20px;border-radius:40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);transition:.25s}
+  .nav-cta:hover{background:var(--ink);color:var(--cream)}
+  .burger{display:none;font-size:22px;cursor:pointer}
+
+  /* HERO */
+  header.hero{padding:74px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(44px,7vw,86px);margin:18px 0 22px}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:430px;margin-bottom:32px}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 30px;border-radius:40px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:.25s;cursor:pointer;border:1px solid var(--ink)}
+  .btn-fill{background:var(--ink);color:var(--cream)}
+  .btn-fill:hover{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+  .hero-photo{
+    position:relative;aspect-ratio:4/5;border-radius:220px 220px 18px 18px;
+    overflow:hidden;background:var(--bg-2);border:1px solid var(--line);
+  }
+  .ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--accent);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .hero-photo .ph{position:absolute;inset:0}
+  .hero-badge{
+    position:absolute;bottom:18px;left:18px;background:var(--cream);
+    padding:14px 18px;border-radius:14px;box-shadow:0 8px 30px rgba(58,52,45,.12);
+  }
+  .hero-badge b{font-family:var(--serif);font-size:30px;display:block;line-height:1}
+  .hero-badge span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* MARQUEE */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream);overflow:hidden;padding:18px 0}
+  .marquee-track{display:flex;gap:60px;white-space:nowrap;animation:scroll 26s linear infinite;font-family:var(--serif);font-size:24px;color:var(--accent)}
+  .marquee-track span{opacity:.8}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* SECTION */
+  section{padding:92px 0}
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 56px}
+  .sec-head h2{font-size:clamp(34px,5vw,52px);margin:14px 0}
+  .sec-head p{color:var(--muted)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+  .about-photo{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);position:relative}
+  .about-photo .ph{position:absolute;inset:0}
+  .about-text h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:18px}
+  .about-text p{color:var(--muted);margin-bottom:18px}
+  .stats{display:flex;gap:40px;margin-top:28px}
+  .stats b{font-family:var(--serif);font-size:40px;display:block;line-height:1;color:var(--ink)}
+  .stats span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+  /* SERVICES */
+  .services{background:var(--cream)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:38px 30px;transition:.3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(58,52,45,.10)}
+  .card .num{font-family:var(--serif);font-size:18px;color:var(--accent)}
+  .card h3{font-size:26px;margin:16px 0 12px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* PORTFOLIO */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tile{aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--bg-2);border:1px solid var(--line);position:relative;cursor:pointer}
+  .tile .ph{position:absolute;inset:0;transition:.3s}
+  .tile:hover .ph{background:var(--bg-2);color:var(--ink)}
+  .tile.tall{aspect-ratio:3/5}
+
+  /* BRANDS */
+  .brands{background:var(--cream)}
+  .brand-row{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .brand-chip{border:1px solid var(--line);border-radius:12px;padding:26px 10px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--accent);background:var(--bg)}
+
+  /* TESTIMONIALS */
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .quote{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:36px 34px}
+  .quote p{font-family:var(--serif);font-size:22px;font-style:italic;color:var(--ink);margin-bottom:20px;line-height:1.4}
+  .quote .who{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* CONTACT */
+  .contact{background:var(--ink);color:var(--cream);text-align:center}
+  .contact h2{font-size:clamp(38px,6vw,68px);margin:18px 0 22px;color:var(--cream)}
+  .contact .eyebrow{color:#cbb9a6}
+  .contact p{color:#cdc4b8;max-width:480px;margin:0 auto 34px}
+  .contact .btn{border-color:var(--cream);color:var(--cream)}
+  .contact .btn-fill{background:var(--cream);color:var(--ink)}
+  .contact .btn-fill:hover{background:transparent;color:var(--cream)}
+  .socials{display:flex;gap:26px;justify-content:center;margin-top:40px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#cbb9a6}
+  .socials a:hover{color:var(--cream)}
+
+  footer{background:var(--ink);color:#9b9184;text-align:center;padding:30px 0;font-size:12px;letter-spacing:.1em;border-top:1px solid #4a433b}
+
+  /* RESPONSIVE */
+  @media(max-width:880px){
+    .nav-links{display:none}
+    .burger{display:block}
+    .hero-grid,.about-grid{grid-template-columns:1fr;gap:40px}
+    .hero-photo{max-width:380px;margin:0 auto}
+    .cards,.gallery{grid-template-columns:1fr 1fr}
+    .brand-row{grid-template-columns:repeat(3,1fr)}
+    .quotes{grid-template-columns:1fr}
+  }
+  @media(max-width:540px){
+    .cards,.gallery,.brand-row{grid-template-columns:1fr}
+    .stats{gap:26px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">Your Name</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Portfolio</a>
+      <a href="#brands">Brands</a>
+    </div>
+    <a href="#contact" class="nav-cta">Work with me</a>
+    <div class="burger">☰</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">UGC Creator &amp; Content Designer</span>
+      <h1>Content that <em>connects</em> &amp; converts</h1>
+      <p class="lead">I craft authentic, scroll-stopping user-generated content that helps brands tell their story and grow their audience.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-fill">Let's collaborate</a>
+        <a href="#work" class="btn btn-ghost">View portfolio</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="ph">[ Your hero photo ]</div>
+      <div class="hero-badge"><b>120+</b><span>Brand collabs</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>UGC ✦ Reels ✦ TikTok ✦ Product Photography ✦ Brand Stories ✦ Lifestyle ✦ Unboxing ✦</span>
+    <span>UGC ✦ Reels ✦ TikTok ✦ Product Photography ✦ Brand Stories ✦ Lifestyle ✦ Unboxing ✦</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo"><div class="ph">[ About photo ]</div></div>
+    <div class="about-text">
+      <span class="eyebrow">About me</span>
+      <h2>Hi, I'm Your Name</h2>
+      <p>I'm a UGC creator passionate about helping brands show up authentically. I blend storytelling, lifestyle aesthetics, and a deep understanding of social platforms to create content people actually want to watch.</p>
+      <p>From concept to final cut, I handle everything — so you get polished, on-brand content without the agency price tag.</p>
+      <div class="stats">
+        <div><b>3+</b><span>Years creating</span></div>
+        <div><b>120+</b><span>Brands served</span></div>
+        <div><b>8M+</b><span>Views generated</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What I offer</span>
+      <h2>Services</h2>
+      <p>Flexible packages designed to give your brand fresh, conversion-focused content.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="num">01</div><h3>UGC Videos</h3><p>Authentic talking-head, demo, and lifestyle videos optimized for Reels, TikTok, and ads.</p></div>
+      <div class="card"><div class="num">02</div><h3>Product Photography</h3><p>Clean, styled stills and flat-lays that make your product the hero of the feed.</p></div>
+      <div class="card"><div class="num">03</div><h3>Content Strategy</h3><p>Hooks, scripts, and posting guidance so every piece earns attention and drives action.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Selected work</span>
+      <h2>Portfolio</h2>
+      <p>A glimpse of recent brand collaborations and content pieces.</p>
+    </div>
+    <div class="gallery">
+      <div class="tile"><div class="ph">[ Project 01 ]</div></div>
+      <div class="tile tall"><div class="ph">[ Project 02 ]</div></div>
+      <div class="tile"><div class="ph">[ Project 03 ]</div></div>
+      <div class="tile"><div class="ph">[ Project 04 ]</div></div>
+      <div class="tile"><div class="ph">[ Project 05 ]</div></div>
+      <div class="tile tall"><div class="ph">[ Project 06 ]</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="brands" class="brands">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Trusted by</span>
+      <h2>Brands I've worked with</h2>
+    </div>
+    <div class="brand-row">
+      <div class="brand-chip">Brand</div>
+      <div class="brand-chip">Logo</div>
+      <div class="brand-chip">Brand</div>
+      <div class="brand-chip">Logo</div>
+      <div class="brand-chip">Brand</div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Kind words</span>
+      <h2>What brands say</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote"><p>“Working with Your Name was effortless — the content exceeded our expectations and performed beautifully.”</p><div class="who">— Client Name, Brand</div></div>
+      <div class="quote"><p>“Professional, creative, and fast. Our engagement doubled after the campaign.”</p><div class="who">— Client Name, Brand</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow">Let's create together</span>
+    <h2>Ready to collaborate?</h2>
+    <p>Tell me about your brand and what you're looking to create. I'd love to bring your vision to life.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a href="mailto:hello@yourname.com" class="btn btn-fill">Email me</a>
+      <a href="#" class="btn">Download media kit</a>
+    </div>
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">YouTube</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Your Name · UGC Creator · Made with care</footer>
+
+<script>
+  // mobile nav placeholder toggle
+  document.querySelector('.burger').addEventListener('click',function(){
+    var l=document.querySelector('.nav-links');
+    l.style.display = (l.style.display==='flex')?'none':'flex';
+    l.style.position='absolute';l.style.top='68px';l.style.right='28px';
+    l.style.flexDirection='column';l.style.background='var(--cream)';
+    l.style.padding='18px 24px';l.style.borderRadius='12px';l.style.gap='16px';
+  });
+</script>
+</body>
+</html>
